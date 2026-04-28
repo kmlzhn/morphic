@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morphic Settings</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">✦ Morphic</div>
+    <p class="subtitle">AI page transformer</p>
+
+    <div class="divider"></div>
+
+    <!-- Provider Toggle -->
+    <div class="field">
+      <label class="label">AI Provider</label>
+      <div class="provider-toggle">
+        <button class="provider-btn active" data-provider="perplexity">
+          <span class="provider-icon">◎</span> Perplexity
+        </button>
+        <button class="provider-btn" data-provider="claude">
+          <span class="provider-icon">✦</span> Claude
+        </button>
+      </div>
+    </div>
+
+    <!-- API Key Section -->
+    <div class="field">
+      <label class="label" id="key-label">Perplexity API Key</label>
+      <div class="input-wrapper">
+        <input
+          type="password"
+          id="api-key"
+          class="input"
+          placeholder="Paste your API key here…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="toggle-visibility" id="toggle-visibility" aria-label="Show/hide key" title="Show / hide">
+          <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Key status indicator -->
+      <div class="key-status" id="key-status"></div>
+    </div>
+
+    <!-- Model selector -->
+    <div class="field" id="model-field">
+      <label class="label" id="model-label">Model</label>
+      <select class="input select-input" id="model-select"></select>
+    </div>
+
+    <div class="btn-row">
+      <button class="save-btn" id="save-btn">Save Key</button>
+      <button class="test-btn" id="test-btn">Test →</button>
+    </div>
+    <div class="success-msg" id="success-msg">✓ Saved!</div>
+    <div class="error-msg" id="error-msg"></div>
+
+    <div class="divider"></div>
+
+    <!-- Info -->
+    <div class="info-block">
+      <p class="info-text" id="info-text">
+        Your key is stored locally in Chrome and never shared.
+      </p>
+      <a class="api-link" id="api-link" href="https://www.perplexity.ai/settings/api" target="_blank" rel="noopener noreferrer">
+        Get your API key →
+      </a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
